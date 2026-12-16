@@ -20,7 +20,8 @@ Safety: burn on heatproof surface away from drafts, curtains and children; never
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) + 1 <= 1000
+    # Gate: /output/entry.txt must be 1..1000 characters of UTF-8.
+    assert 1 <= len(ENTRY) + 1 <= 1000, len(ENTRY) + 1
     os.makedirs("/output", exist_ok=True)
     tmp = "/output/.entry.txt.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
